@@ -1,0 +1,38 @@
+{
+  "id": "urn:ngsi-ld:Building:library",
+  "type": "Building",
+  "name": {
+    "type": "LanguageProperty",
+    "languageMap": {
+      "en": "City library",
+      "sl": "Mestna knjižnica"
+    }
+  },
+  "address": {
+    "type": "Property",
+    "value": {
+      "streetAddress": "1 Example Street",
+      "addressLocality": "Exampleton"
+    }
+  },
+  "category": {
+    "type": "Property",
+    "value": ["library", "public"]
+  },
+  "floors": {
+    "type": "Property",
+    "value": 3
+  },
+  "open": {
+    "type": "Property",
+    "value": true
+  },
+  "location": {
+    "type": "GeoProperty",
+    "value": {
+      "type": "Point",
+      "coordinates": [14.5, 46.25]
+    }
+  },
+  "@context": "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context-v1.7.jsonld"
+}

@@ -1,0 +1,8 @@
+t0118	needs generalized RDF, which RDF 1.1 does not have
+tdi09	jsonld 0.32.0 leaves out the underscore before the direction in an i18n datatype without a language
+tdi10	jsonld 0.32.0 keeps the case of the language in an i18n datatype, where the algorithm writes it in lower case
+tdi11	jsonld 0.32.0 gives no statements about the blank node of a compound literal
+tdi12	jsonld 0.32.0 gives no statements about the blank node of a compound literal
+te075	needs generalized RDF, which RDF 1.1 does not have
+te122	jsonld 0.32.0 turns an @id with the form of a keyword into a blank node, where the algorithm ignores it
+tli12	jsonld 0.32.0 refuses a context whose @base is no IRI reference

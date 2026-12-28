@@ -1,0 +1,51 @@
+name: Standard Conformance
+description: Report a place where the crate does not follow RDF 1.1 Concepts, N-Triples, N-Quads or RDFC-1.0.
+labels: ["bug", "conformance"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The crate implements RDF 1.1 Concepts, RDF 1.1 N-Triples, RDF 1.1 N-Quads and RDF Dataset Canonicalization (RDFC-1.0). Behaviour these documents do not define is a feature request.
+
+        If another library reads a document differently, check the text of the standard first. The crate follows the standard, not other implementations.
+  - type: input
+    id: section
+    attributes:
+      label: Section
+      description: The standard and the section the crate does not follow.
+      placeholder: "RDF 1.1 N-Quads section 2.3"
+    validations:
+      required: true
+  - type: textarea
+    id: standard
+    attributes:
+      label: What the standard says
+      description: Quote the text that requires the behaviour.
+    validations:
+      required: true
+  - type: textarea
+    id: behaviour
+    attributes:
+      label: What the crate does
+      description: The code, and the output or error that shows the difference.
+      render: rust
+    validations:
+      required: true
+  - type: textarea
+    id: dependency
+    attributes:
+      label: Dependency line
+      description: The `lekton` lines from your `Cargo.toml`.
+      placeholder: 'lekton = "0.1.0"'
+      render: toml
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and this is not a duplicate.
+          required: true
+        - label: This is about what the standard says, not about how another library behaves.
+          required: true

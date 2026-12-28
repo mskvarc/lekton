@@ -1,0 +1,3 @@
+_:t0 <http://example.com/subject> _:n1 .
+_:t0 <http://example.com/predicate> _:n0 .
+_:t0 <http://example.com/object> _:n2 .

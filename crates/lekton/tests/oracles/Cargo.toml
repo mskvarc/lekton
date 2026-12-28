@@ -1,0 +1,22 @@
+[package]
+name = "lekton-oracles"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Other readers, slow references and generators, which the tests and a fuzz target of lekton compare with"
+repository.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+flate2 = { version = "1.2.0", default-features = false, features = ["rust_backend"] }
+# Without `std`, which would else be on in every test of the crates that is there to run without it.
+lekton-nquads.workspace = true
+lekton-rdf.workspace = true
+oxrdf = { version = "0.3.6", default-features = false }
+oxttl = { version = "0.2.6", default-features = false }
+proptest = { version = "1.12.0", default-features = false, features = ["std"] }
+serde_json = { version = "1.0.157", default-features = false, features = ["std"] }
+
+[lints]
+workspace = true

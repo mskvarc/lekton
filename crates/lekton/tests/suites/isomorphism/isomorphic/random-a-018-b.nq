@@ -1,0 +1,5 @@
+<http://example.com/2> <http://example.com/1> _:s0 .
+<http://example.com/2> <http://example.com/1> <http://example.com/1> .
+<http://example.com/1> <http://example.com/1> <http://example.com/0> .
+_:s0 <http://example.com/1> <http://example.com/0> .
+_:s1 <http://example.com/2> _:s1 .

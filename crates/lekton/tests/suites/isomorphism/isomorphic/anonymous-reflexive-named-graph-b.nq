@@ -1,0 +1,9 @@
+_:u0 <http://example.com/subject> _:n1 .
+_:u0 <http://example.com/predicate> _:n0 .
+_:u0 <http://example.com/object> _:n2 .
+_:u1 <http://example.com/subject> _:n3 _:n7 .
+_:u1 <http://example.com/predicate> _:n0 _:n7 .
+_:u1 <http://example.com/object> _:n4 _:n7 .
+_:u2 <http://example.com/subject> _:n5 .
+_:u2 <http://example.com/predicate> _:n0 .
+_:u2 <http://example.com/object> _:n6 .

@@ -1,0 +1,14 @@
+[package]
+name = "lekton-vocab-generator"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Writes the static vocabulary tables of lekton-rdf"
+repository.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+
+[lints]
+workspace = true

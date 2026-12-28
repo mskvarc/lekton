@@ -1,0 +1,33 @@
+name: fmt
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: fmt-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # Must match the channel of fuzz/rust-toolchain.toml.
+  NIGHTLY: nightly-2026-09-25
+
+# A Dependabot pull request runs the quick check in check.yaml instead.
+jobs:
+  fmt:
+    name: cargo +nightly fmt --check
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      # rustfmt.toml uses unstable import options, which only nightly rustfmt honours.
+      - name: Install nightly rustfmt
+        run: rustup toolchain install "$NIGHTLY" --profile minimal --component rustfmt
+      - run: cargo "+$NIGHTLY" fmt --check
+      # The fuzz targets form a cargo workspace of their own, which the run in the root does not reach.
+      - run: cargo "+$NIGHTLY" fmt --check --manifest-path fuzz/Cargo.toml

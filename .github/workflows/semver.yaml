@@ -1,0 +1,37 @@
+name: semver
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: semver-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# A Dependabot pull request runs the quick check in check.yaml instead.
+jobs:
+  semver:
+    name: cargo semver-checks
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install pinned toolchain
+        run: rustup toolchain install --profile minimal
+      - uses: taiki-e/install-action@b36b4e6350e00acc48a8ae693c5e5a637a0b4786 # v2
+        with:
+          tool: cargo-semver-checks
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      # A crate without a release has nothing to compare with, and all crates are released together.
+      - name: Look for a release on crates.io
+        id: released
+        run: echo "status=$(curl --silent --retry 5 --output /dev/null --write-out '%{http_code}' https://index.crates.io/le/kt/lekton)" >> "$GITHUB_OUTPUT"
+      - if: steps.released.outputs.status != '404'
+        run: cargo semver-checks check-release --all-features

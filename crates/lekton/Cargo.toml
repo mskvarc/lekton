@@ -1,0 +1,88 @@
+[package]
+name = "lekton"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "RDF 1.1 and linked data: parse and write N-Quads and N-Triples, query, merge and compare datasets, and canonicalize and hash them with RDFC-1.0 for signatures and deduplication, with errors that give the line and column, and a no_std SIMD parser that never panics."
+documentation = "https://docs.rs/lekton"
+readme = "README.md"
+repository.workspace = true
+license.workspace = true
+keywords = ["rdf", "linked-data", "semantic-web", "n-quads", "canonicalization"]
+categories = ["parser-implementations", "data-structures", "encoding", "no-std"]
+include = ["/src", "/examples", "/README.md", "/LICENSE-APACHE.md", "/LICENSE-MIT.md"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[features]
+default = ["canon", "nquads", "std"]
+# RDFC-1.0 canonicalization, as `lekton::canon`.
+canon = ["dep:lekton-canon"]
+# The syntaxes N-Quads and N-Triples, as `lekton::nquads`.
+nquads = ["dep:lekton-nquads"]
+# Seeds the hash of a dictionary from the randomness of the operating system, and reads large texts with several threads.
+std = ["lekton-canon?/std", "lekton-nquads?/std", "lekton-rdf/std"]
+
+[dependencies]
+lekton-canon = { workspace = true, optional = true }
+lekton-nquads = { workspace = true, optional = true }
+lekton-rdf.workspace = true
+
+[dev-dependencies]
+anyhow = "1.0.105"
+jsonld = "0.32.1"
+lekton-oracles = { path = "tests/oracles" }
+oxrdf = { version = "0.3.6", default-features = false }
+oxttl = { version = "0.2.6", default-features = false }
+pollster = "1.0.3"
+proptest = { version = "1.12.0", default-features = false, features = ["std"] }
+rdf-canon = "0.15.3"
+rdf-canon-model = { package = "oxrdf", version = "0.2.4", default-features = false }
+serde_json = { version = "1.0.157", default-features = false, features = ["std"] }
+sha2 = { version = "0.11.3", default-features = false }
+
+[[example]]
+name = "canonical_entity"
+required-features = ["canon"]
+
+[[example]]
+name = "canonical_hash"
+required-features = ["canon", "nquads"]
+
+[[example]]
+name = "compare_documents"
+required-features = ["nquads"]
+
+[[example]]
+name = "count_quads_per_graph"
+required-features = ["nquads"]
+
+[[example]]
+name = "read_two_files"
+required-features = ["nquads"]
+
+[[example]]
+name = "remove_and_compact"
+required-features = ["nquads"]
+
+[[example]]
+name = "shared_dictionary"
+required-features = ["nquads"]
+
+[[example]]
+name = "syntax_error"
+required-features = ["nquads"]
+
+[[example]]
+name = "values_of_a_property"
+required-features = ["nquads"]
+
+[[example]]
+name = "walk_terms"
+required-features = ["nquads"]
+
+[lints]
+workspace = true

@@ -1,0 +1,86 @@
+name: fuzz
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: fuzz-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # Must match the channel of fuzz/rust-toolchain.toml.
+  NIGHTLY: nightly-2026-09-25
+  # Compiles the `fuzzing` modules that some targets call. cargo-fuzz adds its own flags to these.
+  RUSTFLAGS: --cfg lekton_fuzzing
+
+jobs:
+  # A change to a crate can stop a target compiling, so every target is checked under the lints of the workspace.
+  # Dependabot pull requests run it too, since they update fuzz/Cargo.lock.
+  clippy:
+    name: cargo clippy the fuzz targets
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install nightly
+        run: rustup toolchain install "$NIGHTLY" --profile minimal --component clippy
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: fuzz
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - run: cargo "+$NIGHTLY" clippy --manifest-path fuzz/Cargo.toml --all-targets --locked -- -D warnings
+
+  # The targets are read from the manifest, so a new one runs without a change here.
+  targets:
+    name: list the fuzz targets
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    outputs:
+      targets: ${{ steps.list.outputs.targets }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install nightly
+        run: rustup toolchain install "$NIGHTLY" --profile minimal
+      - id: list
+        run: |
+          set -euo pipefail
+          targets="$(cargo "+$NIGHTLY" metadata --manifest-path fuzz/Cargo.toml --no-deps --format-version 1 --locked |
+            jq -c '[.packages[].targets[] | select(.kind == ["bin"]) | .name]')"
+          echo "targets=${targets}" >> "$GITHUB_OUTPUT"
+
+  # A Dependabot pull request runs the quick check in check.yaml instead.
+  run:
+    name: cargo fuzz run ${{ matrix.target }}
+    needs: targets
+    if: needs.targets.outputs.targets != '[]' && github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(needs.targets.outputs.targets) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install nightly
+        run: rustup toolchain install "$NIGHTLY" --profile minimal
+      - uses: taiki-e/install-action@b36b4e6350e00acc48a8ae693c5e5a637a0b4786 # v2
+        with:
+          tool: cargo-fuzz
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: fuzz
+          key: ${{ matrix.target }}
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      # The prebuilt cargo-fuzz is a musl binary and would build for musl, which the sanitizer does not support. The files of
+      # the suites are where the fuzzer starts from.
+      - run: |
+          mkdir -p "fuzz/corpus/$TARGET"
+          cargo "+$NIGHTLY" fuzz run --target x86_64-unknown-linux-gnu "$TARGET" "fuzz/corpus/$TARGET" crates/lekton/tests/suites -- \
+            -dict=fuzz/lines.dict -max_total_time=120 -max_len=4096
+        env:
+          TARGET: ${{ matrix.target }}

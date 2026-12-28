@@ -1,0 +1,24 @@
+<did:key:zDnaegE6RR3atJtHKwTRTWHsJ3kNHqFwv7n9YjTgmU7TyfU76> <https://schema.org/image> <data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2NgUPr/HwADaAIhG61j/AAAAABJRU5ErkJggg==> .
+_:u36t0OGRTAWtfaHvHRgmBHWA-2MhJOjnWfOM6DgzPk2ME0kaxdsNm824HXmSj4MjD7yYDocCRkKINU_UjGndejw <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://schema.org/Person> .
+_:u36t0OGRTAWtfaHvHRgmBHWA-2MhJOjnWfOM6DgzPk2ME0kaxdsNm824HXmSj4MjD7yYDocCRkKINU_UjGndejw <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/citizenship#EmployablePerson> .
+_:u36t0OGRTAWtfaHvHRgmBHWA-2MhJOjnWfOM6DgzPk2ME0kaxdsNm824HXmSj4MjD7yYDocCRkKINU_UjGndejw <https://schema.org/additionalName> "JACOB" .
+_:u36t0OGRTAWtfaHvHRgmBHWA-2MhJOjnWfOM6DgzPk2ME0kaxdsNm824HXmSj4MjD7yYDocCRkKINU_UjGndejw <https://schema.org/birthDate> "1999-07-17"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+_:u36t0OGRTAWtfaHvHRgmBHWA-2MhJOjnWfOM6DgzPk2ME0kaxdsNm824HXmSj4MjD7yYDocCRkKINU_UjGndejw <https://schema.org/familyName> "SMITH" .
+_:u36t0OGRTAWtfaHvHRgmBHWA-2MhJOjnWfOM6DgzPk2ME0kaxdsNm824HXmSj4MjD7yYDocCRkKINU_UjGndejw <https://schema.org/gender> "Male" .
+_:u36t0OGRTAWtfaHvHRgmBHWA-2MhJOjnWfOM6DgzPk2ME0kaxdsNm824HXmSj4MjD7yYDocCRkKINU_UjGndejw <https://schema.org/givenName> "JOHN" .
+_:u36t0OGRTAWtfaHvHRgmBHWA-2MhJOjnWfOM6DgzPk2ME0kaxdsNm824HXmSj4MjD7yYDocCRkKINU_UjGndejw <https://schema.org/image> <data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2Ng+M/wHwAEAQH/7yMK/gAAAABJRU5ErkJggg==> .
+_:u36t0OGRTAWtfaHvHRgmBHWA-2MhJOjnWfOM6DgzPk2ME0kaxdsNm824HXmSj4MjD7yYDocCRkKINU_UjGndejw <https://w3id.org/citizenship#birthCountry> "Bahamas" .
+_:u36t0OGRTAWtfaHvHRgmBHWA-2MhJOjnWfOM6DgzPk2ME0kaxdsNm824HXmSj4MjD7yYDocCRkKINU_UjGndejw <https://w3id.org/citizenship#employmentAuthorizationDocument> _:u8k5tYrKlCO8ZgbpDTXFKcGHLcELCVMV2Y_XR_IBh0kQuju0Sv7m3jboQzULVg3UdKE1RCG4dukeUXLItDijOYg .
+_:u36t0OGRTAWtfaHvHRgmBHWA-2MhJOjnWfOM6DgzPk2ME0kaxdsNm824HXmSj4MjD7yYDocCRkKINU_UjGndejw <https://w3id.org/citizenship#residentSince> "2015-01-01"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+_:u8k5tYrKlCO8ZgbpDTXFKcGHLcELCVMV2Y_XR_IBh0kQuju0Sv7m3jboQzULVg3UdKE1RCG4dukeUXLItDijOYg <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/citizenship#EmploymentAuthorizationDocument> .
+_:u8k5tYrKlCO8ZgbpDTXFKcGHLcELCVMV2Y_XR_IBh0kQuju0Sv7m3jboQzULVg3UdKE1RCG4dukeUXLItDijOYg <https://schema.org/identifier> "83627465" .
+_:u8k5tYrKlCO8ZgbpDTXFKcGHLcELCVMV2Y_XR_IBh0kQuju0Sv7m3jboQzULVg3UdKE1RCG4dukeUXLItDijOYg <https://w3id.org/citizenship#lprCategory> "C09" .
+_:u8k5tYrKlCO8ZgbpDTXFKcGHLcELCVMV2Y_XR_IBh0kQuju0Sv7m3jboQzULVg3UdKE1RCG4dukeUXLItDijOYg <https://w3id.org/citizenship#lprNumber> "999-999-999" .
+_:uEFuzdPfBn7Nk7-9HEUv7goy18-5p-X3Z35dydE3x_izmnI4vutoUVBWHDLp0m_Q4rGef0Jrl0QfDFO4QOKFLkA <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/citizenship#EmploymentAuthorizationDocumentCredential> .
+_:uEFuzdPfBn7Nk7-9HEUv7goy18-5p-X3Z35dydE3x_izmnI4vutoUVBWHDLp0m_Q4rGef0Jrl0QfDFO4QOKFLkA <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/2018/credentials#VerifiableCredential> .
+_:uEFuzdPfBn7Nk7-9HEUv7goy18-5p-X3Z35dydE3x_izmnI4vutoUVBWHDLp0m_Q4rGef0Jrl0QfDFO4QOKFLkA <https://schema.org/description> "Example Employment Authorization Document." .
+_:uEFuzdPfBn7Nk7-9HEUv7goy18-5p-X3Z35dydE3x_izmnI4vutoUVBWHDLp0m_Q4rGef0Jrl0QfDFO4QOKFLkA <https://schema.org/name> "Employment Authorization Document" .
+_:uEFuzdPfBn7Nk7-9HEUv7goy18-5p-X3Z35dydE3x_izmnI4vutoUVBWHDLp0m_Q4rGef0Jrl0QfDFO4QOKFLkA <https://www.w3.org/2018/credentials#credentialSubject> _:u36t0OGRTAWtfaHvHRgmBHWA-2MhJOjnWfOM6DgzPk2ME0kaxdsNm824HXmSj4MjD7yYDocCRkKINU_UjGndejw .
+_:uEFuzdPfBn7Nk7-9HEUv7goy18-5p-X3Z35dydE3x_izmnI4vutoUVBWHDLp0m_Q4rGef0Jrl0QfDFO4QOKFLkA <https://www.w3.org/2018/credentials#issuer> <did:key:zDnaegE6RR3atJtHKwTRTWHsJ3kNHqFwv7n9YjTgmU7TyfU76> .
+_:uEFuzdPfBn7Nk7-9HEUv7goy18-5p-X3Z35dydE3x_izmnI4vutoUVBWHDLp0m_Q4rGef0Jrl0QfDFO4QOKFLkA <https://www.w3.org/2018/credentials#validFrom> "2019-12-03T00:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+_:uEFuzdPfBn7Nk7-9HEUv7goy18-5p-X3Z35dydE3x_izmnI4vutoUVBWHDLp0m_Q4rGef0Jrl0QfDFO4QOKFLkA <https://www.w3.org/2018/credentials#validUntil> "2029-12-03T00:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> .

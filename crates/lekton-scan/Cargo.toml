@@ -1,0 +1,34 @@
+[package]
+name = "lekton-scan"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "The scanning kernels inside lekton, the RDF 1.1 library: find the end of an IRI, a string, a line or a blank node label with NEON, SSE2, AVX2 or plain 64-bit words, in no_std code that never allocates."
+documentation = "https://docs.rs/lekton-scan"
+readme = "README.md"
+repository.workspace = true
+license.workspace = true
+keywords = ["simd", "scanning", "bytes"]
+categories = ["algorithms", "no-std", "no-std::no-alloc"]
+include = ["/src", "/README.md", "/LICENSE-APACHE.md", "/LICENSE-MIT.md"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[features]
+default = ["std"]
+# Run-time detection of AVX2 on x86_64.
+std = []
+
+[dependencies]
+
+[dev-dependencies]
+anyhow = "1.0.105"
+proptest = { version = "1.12.0", default-features = false, features = ["std"] }
+
+[target.'cfg(unix)'.dev-dependencies]
+mmap-rs = "0.7.0"
+
+[lints]
+workspace = true

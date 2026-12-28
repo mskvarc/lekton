@@ -1,0 +1,7 @@
+error: a literal cannot be the subject of a statement
+ --> tests/notation/literal_subject.rs:3:13
+  |
+3 |     let _ = lekton_rdf::triple!(&mut document; "s" <"http://e/p"> _:o);
+  |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: this error originates in the macro `$crate::__statement` which comes from the expansion of the macro `lekton_rdf::triple` (in Nightly builds, run with -Z macro-backtrace for more info)

@@ -1,0 +1,41 @@
+name: corpus
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: corpus-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# A Dependabot pull request runs the quick check in check.yaml instead.
+jobs:
+  corpus:
+    name: cargo test --release (lekton)
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install pinned toolchain
+        run: rustup toolchain install --profile minimal
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      # The corpus is not in the repository. The script checks each source against its digest, and fetches only what the cache
+      # does not have.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ${{ runner.temp }}/corpus
+          key: corpus-${{ hashFiles('crates/lekton/tests/corpus/fetch.sh') }}
+      - run: bash crates/lekton/tests/corpus/fetch.sh
+        env:
+          LEKTON_CORPUS: ${{ runner.temp }}/corpus
+      # An optimised build also tries longer sequences of tokens, larger datasets and every character of Unicode.
+      - run: cargo test --release --package lekton --package lekton-oracles --locked
+        env:
+          LEKTON_CORPUS: ${{ runner.temp }}/corpus

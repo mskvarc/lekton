@@ -1,0 +1,11 @@
+error: no rules expected `<`
+ --> tests/notation/triple_with_graph.rs:3:71
+  |
+3 |     let _ = lekton_rdf::triple!(&mut document; _:s <"http://e/p"> _:o <"http://e/g">);
+  |                                                                       ^ no rules expected this token in macro call
+  |
+note: while trying to match meta-variable `$label:ident`
+ --> src/macros.rs
+  |
+  |     (@object $terms:tt _ : $label:ident) => {
+  |                            ^^^^^^^^^^^^

@@ -1,0 +1,40 @@
+[package]
+name = "lekton-nquads"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "RDF 1.1 N-Quads and N-Triples: parse a whole text or one statement at a time and write it back in canonical spelling, with errors that give the line, the column and the byte range, several threads for large texts, and a no_std SIMD parser that never panics."
+documentation = "https://docs.rs/lekton-nquads"
+readme = "README.md"
+repository.workspace = true
+license.workspace = true
+keywords = ["rdf", "n-quads", "n-triples", "parser", "linked-data"]
+categories = ["parser-implementations", "encoding", "no-std"]
+include = ["/src", "/README.md", "/LICENSE-APACHE.md", "/LICENSE-MIT.md"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[features]
+default = ["std"]
+# Seeds the hash of a dictionary from the randomness of the operating system, and reads large texts with several threads.
+std = ["lekton-rdf/std", "lekton-scan/std"]
+
+[dependencies]
+lekton-rdf.workspace = true
+lekton-scan.workspace = true
+
+[dev-dependencies]
+allocation-counter = "0.8.1"
+anyhow = "1.0.105"
+criterion = { version = "0.8.2", default-features = false, features = ["cargo_bench_support"] }
+proptest = { version = "1.12.0", default-features = false, features = ["std"] }
+
+[[bench]]
+name = "parsing"
+harness = false
+required-features = ["std"]
+
+[lints]
+workspace = true

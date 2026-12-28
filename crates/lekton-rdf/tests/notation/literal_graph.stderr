@@ -1,0 +1,11 @@
+error: no rules expected `"g"`
+ --> tests/notation/literal_graph.rs:3:69
+  |
+3 |     let _ = lekton_rdf::quad!(&mut document; _:s <"http://e/p"> _:o "g");
+  |                                                                     ^^^ no rules expected this token in macro call
+  |
+note: while trying to match `<`
+ --> src/macros.rs
+  |
+  |     (@resource $terms:tt < $iri:literal >) => {
+  |                          ^

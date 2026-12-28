@@ -1,0 +1,6 @@
+_:u0 <http://example.com/subject> _:n100 .
+_:u0 <http://example.com/predicate> _:n0 .
+_:u0 <http://example.com/object> _:n200 .
+_:u1 <http://example.com/subject> _:n200 .
+_:u1 <http://example.com/predicate> _:n0 .
+_:u1 <http://example.com/object> _:n300 .

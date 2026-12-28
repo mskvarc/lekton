@@ -1,0 +1,11 @@
+error: no rules expected reserved identifier `_`
+ --> tests/notation/blank_predicate.rs:3:52
+  |
+3 |     let _ = lekton_rdf::triple!(&mut document; _:s _:p _:o);
+  |                                                    ^ no rules expected this token in macro call
+  |
+note: while trying to match `<`
+ --> src/macros.rs
+  |
+  |     (@triple $terms:tt $first:tt $second:tt $third:tt < $predicate:literal > $($object:tt)+) => {
+  |                                                       ^

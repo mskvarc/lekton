@@ -1,0 +1,39 @@
+[package]
+name = "lekton-canon"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "RDF Dataset Canonicalization (RDFC-1.0): label blank nodes, write canonical N-Quads and hash them with SHA-256, SHA-384 or SHA-512, to sign, compare and deduplicate linked data, with a budget that stops dataset poisoning, no recursion and no_std support."
+documentation = "https://docs.rs/lekton-canon"
+readme = "README.md"
+repository.workspace = true
+license.workspace = true
+keywords = ["rdf", "canonicalization", "rdfc", "linked-data", "signatures"]
+categories = ["algorithms", "encoding", "no-std"]
+include = ["/src", "/README.md", "/LICENSE-APACHE.md", "/LICENSE-MIT.md"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[features]
+default = ["std"]
+# Seeds the hash of a dictionary from the randomness of the operating system.
+std = ["lekton-rdf/std"]
+
+[dependencies]
+lekton-rdf.workspace = true
+sha2 = { version = "0.11.3", default-features = false }
+
+[dev-dependencies]
+anyhow = "1.0.105"
+criterion = { version = "0.8.2", default-features = false, features = ["cargo_bench_support"] }
+lekton-nquads.workspace = true
+proptest = { version = "1.12.0", default-features = false, features = ["std"] }
+
+[[bench]]
+name = "canonicalizing"
+harness = false
+
+[lints]
+workspace = true

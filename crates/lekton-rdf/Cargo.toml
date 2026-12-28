@@ -1,0 +1,44 @@
+[package]
+name = "lekton-rdf"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "RDF 1.1 terms, triples, quads and datasets: build, query, merge, compare and write them, with statements that are valid by construction, IRIs checked at compile time, graph isomorphism, the RDF, RDFS and XSD vocabularies, and a no_std core that never panics."
+documentation = "https://docs.rs/lekton-rdf"
+readme = "README.md"
+repository.workspace = true
+license.workspace = true
+keywords = ["rdf", "linked-data", "semantic-web", "dataset", "knowledge-graph"]
+categories = ["data-structures", "no-std"]
+include = ["/src", "/README.md", "/LICENSE-APACHE.md", "/LICENSE-MIT.md"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[features]
+default = ["std"]
+# Seeds the hash of a dictionary from the randomness of the operating system.
+std = ["lekton-scan/std"]
+
+[dependencies]
+endonym = "0.2.0"
+foldhash = { version = "0.2.0", default-features = false }
+hashbrown = { version = "0.17.2", default-features = false }
+iri-rs = { version = "5.1.0", default-features = false }
+lekton-scan.workspace = true
+
+[dev-dependencies]
+allocation-counter = "0.8.1"
+anyhow = "1.0.105"
+criterion = { version = "0.8.2", default-features = false, features = ["cargo_bench_support"] }
+proptest = { version = "1.12.0", default-features = false, features = ["std"] }
+trybuild = "1.0.128"
+
+[[bench]]
+name = "speed"
+path = "benches/speed/main.rs"
+harness = false
+
+[lints]
+workspace = true
