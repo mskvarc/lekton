@@ -33,7 +33,7 @@ Each kernel finds the next byte of a set in a slice, with a SIMD back end where 
 
 ## Usage
 
-Depend on [lekton](https://crates.io/crates/lekton) rather than on this crate.
+This crate is a part of [lekton](https://crates.io/crates/lekton) and has no API promise of its own. It shares the version of the other crates, and any release can change or remove its functions. Depend on `lekton`.
 
 ```sh
 cargo add lekton

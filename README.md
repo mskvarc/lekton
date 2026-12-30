@@ -146,7 +146,7 @@ The folder [crates/lekton/examples](https://github.com/mskvarc/lekton/tree/main/
 | `lekton-nquads` | the reader of N-Quads 1.1 and N-Triples 1.1 |
 | `lekton-canon` | RDFC-1.0 |
 
-`lekton-scan` holds the scanning kernels that these crates share.
+`lekton-scan` holds the scanning kernels that these crates share. It is a part of `lekton` and has no API promise of its own.
 
 ## Features
 
@@ -182,7 +182,7 @@ The library reads RDF 1.1. RDF 1.2 syntax is reported as not supported, and gene
 
 ## Stability
 
-The crates are released together under one version and follow [Semantic Versioning](https://semver.org). The canonical text and the hash of a dataset stay the same between releases, unless one of them corrects a departure from RDFC-1.0 or follows a corrected RDFC-1.0, which the changelog then names. The values of ids, the text of error messages and `Debug` output can change in any release. So can the default budgets, the number of steps that a dataset needs, the length from which on a text is read with several threads, the number of these threads, and the time and memory that an operation takes.
+The crates are released together under one version and follow [Semantic Versioning](https://semver.org). `lekton-scan` shares the version and has no API promise of its own. The canonical text and the hash of a dataset stay the same between releases, unless one of them corrects a departure from RDFC-1.0 or follows a corrected RDFC-1.0, which the changelog then names. The values of ids, the text of error messages and `Debug` output can change in any release. So can the default budgets, the number of steps that a dataset needs, the length from which on a text is read with several threads, the number of these threads, and the time and memory that an operation takes.
 
 ## Documentation
 

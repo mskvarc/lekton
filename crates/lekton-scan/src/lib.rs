@@ -1,6 +1,7 @@
 //! The byte scanning kernels behind `lekton`.
 //!
-//! Depend on `lekton` rather than on this crate.
+//! This crate is a part of `lekton` and has no API promise of its own. It shares the version of the other crates, and any
+//! release can change or remove its functions. Depend on `lekton`.
 //!
 //! [`find_iri_stop`], [`find_string_stop`], [`find_line_break`] and [`find_escape_candidate`] return the index of the
 //! first byte of a fixed set in a slice, or `None` when the slice holds none. They read no byte outside the slice. They

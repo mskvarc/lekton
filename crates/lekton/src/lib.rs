@@ -208,11 +208,12 @@
 //!
 //! # Stability
 //!
-//! The crates are released together under one version and follow Semantic Versioning. A new minimum Rust version comes with
-//! a minor release. The canonical text and the hash of a dataset stay the same between releases, unless one of them corrects a
-//! departure from RDFC-1.0 or follows a corrected RDFC-1.0. The values of ids, the text of error messages and `Debug` output
-//! can change in any release. So can the default budgets, the number of steps that a dataset needs, the length from which on
-//! a text is read with several threads, the number of these threads, and the time and memory that an operation takes.
+//! The crates are released together under one version and follow Semantic Versioning. `lekton-scan` shares the version and has
+//! no API promise of its own. A new minimum Rust version comes with a minor release. The canonical text and the hash of a
+//! dataset stay the same between releases, unless one of them corrects a departure from RDFC-1.0 or follows a corrected
+//! RDFC-1.0. The values of ids, the text of error messages and `Debug` output can change in any release. So can the default
+//! budgets, the number of steps that a dataset needs, the length from which on a text is read with several threads, the number
+//! of these threads, and the time and memory that an operation takes.
 #![cfg_attr(all(doctest, feature = "canon", feature = "nquads"), doc = include_str!("../README.md"))]
 #![cfg_attr(docsrs, feature(doc_cfg))]
 #![no_std]

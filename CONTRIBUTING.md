@@ -9,7 +9,7 @@ By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md). To
 Every review comes back to these, so read them before you write code.
 
 - The crates implement RDF 1.1 as RDF 1.1 Concepts, RDF 1.1 N-Triples, RDF 1.1 N-Quads and RDF Dataset Canonicalization (RDFC-1.0) define it. A change to behaviour cites the section that justifies it.
-- Every public item is a SemVer commitment, and the API has to stay 1.x.
+- Every public item is a SemVer commitment, and the API has to stay 1.x. The one exception is `lekton-scan`, which is a part of `lekton`, shares its version and has no API promise of its own.
 - `const` on a public function is such a commitment too. The methods of `Document`, `Dataset`, `Dictionary` and `BlankScope` are not `const`, so the way they store their data can change.
 - Every syntax rule of the line formats lives in `lekton-nquads`, and the blank node label rule in `lekton-scan`.
 - Canonicalization and isomorphism each have a plain counterpart in their tests, which is short, slow and has none of the shortcuts. Random datasets go through both. A new shortcut needs a test with a dataset that cannot do without it.
@@ -66,7 +66,7 @@ Each check below runs in CI and must pass with no warnings. `<published>` stands
 | Miri | `MIRIFLAGS=-Zmiri-disable-isolation cargo +nightly-2026-09-25 miri test --package lekton-scan --all-features --locked`, and with `--lib` for `lekton-nquads` and `lekton-rdf` |
 | Rustdoc | `RUSTDOCFLAGS="-D warnings --cfg docsrs" cargo +nightly-2026-09-25 doc --workspace --no-deps --document-private-items --all-features --locked`, and again with `--no-default-features` in place of `--workspace` and `--all-features`. Then, with the same flags, `cargo +nightly-2026-09-25 hack --workspace --exclude lekton-oracles --exclude lekton-vocab-generator --each-feature doc --no-deps --locked` |
 | Feature powerset | `cargo hack --workspace --exclude lekton-oracles --exclude lekton-vocab-generator --feature-powerset --no-dev-deps check` |
-| SemVer | `cargo semver-checks check-release --all-features`, which compares each crate with its newest release on crates.io |
+| SemVer | `cargo semver-checks check-release --workspace --exclude lekton-scan --all-features`, which compares each crate that has an API promise with its newest release on crates.io |
 | Licences, advisories, bans and sources | `cargo deny check` |
 | Unused dependencies | `cargo machete --with-metadata` |
 

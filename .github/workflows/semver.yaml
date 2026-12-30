@@ -33,5 +33,6 @@ jobs:
       - name: Look for a release on crates.io
         id: released
         run: echo "status=$(curl --silent --retry 5 --output /dev/null --write-out '%{http_code}' https://index.crates.io/le/kt/lekton)" >> "$GITHUB_OUTPUT"
+      # `lekton-scan` has the version of the others and no API promise of its own.
       - if: steps.released.outputs.status != '404'
-        run: cargo semver-checks check-release --all-features
+        run: cargo semver-checks check-release --workspace --exclude lekton-scan --all-features
