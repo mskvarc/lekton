@@ -15,7 +15,7 @@ pub(crate) struct Comparison {
     set: &'static str,
     /// The scalar reference.
     pub(crate) reference: Find,
-    /// Every back end that this CPU runs, by name.
+    /// Every back end that the target has, by name.
     back_ends: Vec<(&'static str, Find)>,
 }
 

@@ -19,7 +19,7 @@ all-features = true
 [features]
 default = ["std"]
 # Seeds the hash of a dictionary from the randomness of the operating system, and reads large texts with several threads.
-std = ["lekton-rdf/std", "lekton-scan/std"]
+std = ["lekton-rdf/std"]
 
 [dependencies]
 lekton-rdf.workspace = true

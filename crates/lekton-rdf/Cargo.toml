@@ -19,7 +19,7 @@ all-features = true
 [features]
 default = ["std"]
 # Seeds the hash of a dictionary from the randomness of the operating system.
-std = ["lekton-scan/std"]
+std = []
 
 [dependencies]
 endonym = "0.2.0"

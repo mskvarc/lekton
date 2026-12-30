@@ -1,10 +1,12 @@
 //! The NEON back end, a table lookup on 16 bytes at once.
 
+mod nibble_tables;
+
 #[cfg(any(test, lekton_fuzzing))]
 use crate::kernel::Find;
 use crate::{
     byte_set::ByteSet,
-    kernel::{nibble_tables::NibbleTables, search, words},
+    kernel::{aarch64::nibble_tables::NibbleTables, search, words},
 };
 use core::arch::aarch64::{
     uint8x16_t,

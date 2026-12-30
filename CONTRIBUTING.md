@@ -21,7 +21,7 @@ Every review comes back to these, so read them before you write code.
 Open an issue with:
 
 - the crate, its version and the Cargo features you enabled
-- the target, and any `RUSTFLAGS`, since the scanning kernels differ by CPU
+- the target, and any `RUSTFLAGS`, since the scanning kernels differ by target
 - a minimal code sample that reproduces the problem
 - what you expected and what happened
 - if the crate disagrees with a standard, the section and the text that says so
@@ -70,7 +70,7 @@ Each check below runs in CI and must pass with no warnings. `<published>` stands
 | Licences, advisories, bans and sources | `cargo deny check` |
 | Unused dependencies | `cargo machete --with-metadata` |
 
-CI also runs the tests on AArch64, macOS and Windows, on i686 and big-endian s390x, with AVX2 enabled at compile time and with the portable back end, the corpus, and each fuzz target for two minutes.
+CI also runs the tests on AArch64, macOS and Windows, on i686 and big-endian s390x and with the portable back end, the corpus, and each fuzz target for two minutes.
 
 The lint levels in `Cargo.toml`, `fuzz/Cargo.toml`, `clippy.toml`, `rustfmt.toml`, `.taplo.toml` and `deny.toml` are project policy. Fix the code, not the lint. Do not lower a level or add `#[allow(...)]` or `#[expect(...)]`. If you think a lint is wrong for one specific case, say why in the pull request.
 

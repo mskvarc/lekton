@@ -49,17 +49,3 @@ jobs:
         env:
           MIRIFLAGS: -Zmiri-disable-isolation
           MINIMUM: ${{ matrix.package == 'lekton-scan' && '29' || '1' }}
-      # Only the build for x86-64-v3 is sure to reach the AVX2 kernels, and its doc tests need the same target
-      # features as the library.
-      - if: matrix.package == 'lekton-scan' && matrix.runner == 'ubuntu-26.04'
-        run: |
-          cargo "+$NIGHTLY" miri test --package lekton-scan --all-features --locked | tee miri.log
-          total="$(sed -nE 's/^test result: ok\. ([0-9]+) passed.*/\1/p' miri.log | awk '{ sum += $1 } END { print sum + 0 }')"
-          echo "Miri passed $total tests, and the least allowed is 29"
-          [[ "$total" -ge 29 ]]
-          ! grep -E '[1-9][0-9]* ignored' miri.log
-        shell: bash
-        env:
-          MIRIFLAGS: -Zmiri-disable-isolation
-          RUSTFLAGS: -C target-cpu=x86-64-v3
-          RUSTDOCFLAGS: -C target-cpu=x86-64-v3

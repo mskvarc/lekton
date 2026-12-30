@@ -1,4 +1,4 @@
-//! The tables of a byte set for the back ends with a table lookup.
+//! The tables of a byte set for the table lookup.
 
 use crate::byte_set::{ByteSet, holds};
 use core::ops::RangeInclusive;

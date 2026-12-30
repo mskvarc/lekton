@@ -154,7 +154,7 @@ Every feature of `lekton` is on by default. Without `std` the crates need only `
 
 | Feature | Default | Enables |
 | --- | --- | --- |
-| `std` | yes | A random seed for the hash of each dictionary, run-time detection of AVX2 on x86-64, and several threads for texts of 16 MiB and more |
+| `std` | yes | A random seed for the hash of each dictionary, and several threads for texts of 16 MiB and more |
 | `nquads` | yes | `lekton::nquads`, which reads N-Quads and N-Triples |
 | `canon` | yes | `lekton::canon`, which canonicalizes and hashes with RDFC-1.0 |
 
@@ -164,7 +164,7 @@ Every crate needs Rust 1.89 or later. Raising that is a minor release, never a p
 
 - No input makes the library panic, and no nesting in the input overflows the stack.
 - Comparing and canonicalizing can take exponential time on data made for that purpose, so both count their steps, stop after a budget and return an error.
-- Every crate forbids `unsafe` except `lekton-scan`, which searches bytes with NEON, SSE2 and AVX2. Each of its back ends is tested and fuzzed against a scalar reference, and Miri runs its tests on AArch64 and x86-64.
+- Every crate forbids `unsafe` except `lekton-scan`, which searches bytes with NEON and SSE2. Each of its back ends is tested and fuzzed against a scalar reference, and Miri runs its tests on AArch64 and x86-64.
 - The W3C test suites for N-Triples, N-Quads and RDFC-1.0 pass, invalid files included.
 - What the parser accepts is tested on random lines, valid and broken ones, and a document that is written and read again is isomorphic to the first.
 - Isomorphism is tested against a search through all mappings, and canonicalization against the steps of RDFC-1.0 written out as the specification has them.

@@ -51,7 +51,7 @@ body:
     id: platform
     attributes:
       label: Target
-      description: The target and any `RUSTFLAGS`, such as `-C target-cpu=native` or `--cfg lekton_scalar`. The scanning kernels differ by CPU, so a wrong result can depend on them.
+      description: The target and any `RUSTFLAGS`, such as `-C target-cpu=native` or `--cfg lekton_scalar`. The scanning kernels differ by target, so a wrong result can depend on them.
       placeholder: x86_64-unknown-linux-gnu
     validations:
       required: true

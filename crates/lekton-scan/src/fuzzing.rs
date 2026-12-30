@@ -2,7 +2,7 @@
 
 use crate::{comparison::every_set, find_blank_node_label_end, label::reference};
 
-/// Checks that every back end that this CPU runs finds in `bytes` what the scalar reference finds, over every byte set.
+/// Checks that every back end that the target has finds in `bytes` what the scalar reference finds, over every byte set.
 ///
 /// # Panics
 ///

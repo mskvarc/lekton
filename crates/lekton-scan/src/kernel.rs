@@ -1,16 +1,10 @@
 //! The search for the first byte of a [`ByteSet`], with one back end per vector unit.
 //!
-//! [`find`] runs the back end of the target. That is NEON on little-endian `aarch64`, and on `x86_64` AVX2 where the
-//! target enables it or `std` detects it, else SSE2. Every other target, and every target with `--cfg lekton_scalar`,
-//! takes 64-bit words.
+//! [`find`] runs the back end of the target. That is NEON on little-endian `aarch64` and SSE2 on `x86_64`. Every other
+//! target, and every target with `--cfg lekton_scalar`, takes 64-bit words.
 
 #[cfg(all(not(lekton_scalar), target_arch = "aarch64", target_endian = "little", target_feature = "neon"))]
 mod aarch64;
-#[cfg(any(
-    all(not(lekton_scalar), target_arch = "aarch64", target_endian = "little", target_feature = "neon"),
-    all(not(lekton_scalar), target_arch = "x86_64", target_feature = "sse2"),
-))]
-mod nibble_tables;
 pub(crate) mod scalar;
 mod words;
 #[cfg(all(not(lekton_scalar), target_arch = "x86_64", target_feature = "sse2"))]
@@ -41,7 +35,7 @@ pub(crate) fn find<S: ByteSet>(bytes: &[u8]) -> Option<usize> {
 #[cfg(any(test, lekton_fuzzing))]
 pub(crate) type Find = fn(&[u8]) -> Option<usize>;
 
-/// Every back end over `S` that this CPU runs, by name. `dispatch` is [`find`], which picks one of them.
+/// Every back end over `S` that the target has, by name. `dispatch` is [`find`], which picks one of them.
 #[cfg(any(test, lekton_fuzzing))]
 pub(crate) fn back_ends<S: ByteSet>() -> Vec<(&'static str, Find)> {
     let dispatch: (&str, Find) = ("dispatch", find::<S>);

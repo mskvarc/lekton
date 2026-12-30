@@ -9,7 +9,7 @@ use proptest::{
 use std::{cell::Cell, thread_local, vec::Vec};
 
 /// The widest block of a back end, which is the number of alignments that can differ.
-const WIDEST: usize = 32;
+const WIDEST: usize = 16;
 
 thread_local! {
     /// The number of bytes in a block of the last search on this thread that read whole blocks.
@@ -17,10 +17,10 @@ thread_local! {
 }
 
 /// Longer than two of the widest blocks and a part of each narrower one.
-const SEVERAL_BLOCKS: usize = 2 * WIDEST + 16 + 8 + 4 + 3;
+const SEVERAL_BLOCKS: usize = 2 * WIDEST + 8 + 4 + 3;
 
 /// Bytes that start at a multiple of [`WIDEST`].
-#[repr(align(32))]
+#[repr(align(16))]
 struct Aligned([u8; 1024 + WIDEST]);
 
 /// A fixed sequence of numbers that looks random (`SplitMix64`).
@@ -46,25 +46,20 @@ fn members_and_others(comparison: &Comparison) -> (Vec<u8>, Vec<u8>) {
     (0..=u8::MAX).partition(|&byte| comparison.holds(byte))
 }
 
-/// The back ends that this CPU runs, each with the number of bytes in its block, found without asking the dispatcher.
-fn back_ends_of_this_cpu() -> Vec<(&'static str, usize)> {
+/// The back ends that the target has, each with the number of bytes in its block, found without asking the dispatcher.
+fn back_ends_of_the_target() -> Vec<(&'static str, usize)> {
     let simd = !cfg!(lekton_scalar);
     let neon = simd && cfg!(all(target_arch = "aarch64", target_endian = "little", target_feature = "neon"));
     let sse2 = simd && cfg!(all(target_arch = "x86_64", target_feature = "sse2"));
-    #[cfg(target_arch = "x86_64")]
-    let detected = cfg!(feature = "std") && std::is_x86_feature_detected!("avx2");
-    #[cfg(not(target_arch = "x86_64"))]
-    let detected = false;
-    let avx2 = sse2 && (cfg!(target_feature = "avx2") || detected);
-    [("words", 8, true), ("neon", 16, neon), ("sse2", 16, sse2), ("avx2", 32, avx2)]
+    [("words", 8, true), ("neon", 16, neon), ("sse2", 16, sse2)]
         .into_iter()
         .filter_map(|(name, width, runs)| runs.then_some((name, width)))
         .collect()
 }
 
 #[test]
-fn every_back_end_that_the_cpu_runs_is_compared() {
-    let expected: Vec<&str> = [("dispatch", 0)].into_iter().chain(back_ends_of_this_cpu()).map(|(name, _)| name).collect();
+fn every_back_end_of_the_target_is_compared() {
+    let expected: Vec<&str> = [("dispatch", 0)].into_iter().chain(back_ends_of_the_target()).map(|(name, _)| name).collect();
     for comparison in every_set() {
         let names: Vec<&str> = comparison.back_ends().iter().map(|&(name, _)| name).collect();
         assert_eq!(names, expected);
@@ -73,7 +68,7 @@ fn every_back_end_that_the_cpu_runs_is_compared() {
 
 #[test]
 fn the_dispatcher_takes_the_widest_back_end_whose_block_fits_the_input() {
-    let widths: Vec<usize> = back_ends_of_this_cpu().into_iter().map(|(_, width)| width).collect();
+    let widths: Vec<usize> = back_ends_of_the_target().into_iter().map(|(_, width)| width).collect();
     for comparison in every_set() {
         let (_, dispatch) = comparison.back_ends()[0];
         let (_, others) = members_and_others(&comparison);

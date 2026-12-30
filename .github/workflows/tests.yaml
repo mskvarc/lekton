@@ -33,10 +33,6 @@ jobs:
         include:
           - name: x86_64
             runs-on: ubuntu-26.04
-          # With AVX2 enabled for the target, the back end is chosen at compile time.
-          - name: x86_64-v3
-            runs-on: ubuntu-26.04
-            rustflags: -C target-cpu=x86-64-v3
           - name: aarch64
             runs-on: ubuntu-26.04-arm
           - name: macos

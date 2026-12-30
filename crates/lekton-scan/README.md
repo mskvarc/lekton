@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong>The byte scanning kernels behind lekton.</strong><br>
-  They find the end of an IRI, a string, a line or a blank node label with NEON, SSE2, AVX2 or plain 64-bit words, in <code>no_std</code> code that never allocates.
+  They find the end of an IRI, a string, a line or a blank node label with NEON, SSE2 or plain 64-bit words, in <code>no_std</code> code that never allocates.
 </p>
 
 <p align="center">

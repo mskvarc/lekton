@@ -1,4 +1,4 @@
-//! Compares every scanning back end that this CPU runs with the scalar reference, over every byte set.
+//! Compares every scanning back end that the target has with the scalar reference, over every byte set.
 #![no_main]
 
 use lekton_scan::fuzzing::check_back_ends;
