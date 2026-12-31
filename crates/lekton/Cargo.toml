@@ -43,7 +43,7 @@ pollster = "1.0.3"
 proptest = { version = "1.12.0", default-features = false, features = ["std"] }
 rdf-canon = "0.15.3"
 rdf-canon-model = { package = "oxrdf", version = "0.2.4", default-features = false }
-serde_json = { version = "1.0.157", default-features = false, features = ["std"] }
+serde_json = { version = "1.0.158", default-features = false, features = ["std"] }
 sha2 = { version = "0.11.3", default-features = false }
 
 [[example]]

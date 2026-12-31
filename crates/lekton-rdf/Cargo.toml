@@ -25,7 +25,7 @@ std = []
 endonym = "0.2.0"
 foldhash = { version = "0.2.0", default-features = false }
 hashbrown = { version = "0.17.2", default-features = false }
-iri-rs = { version = "5.1.0", default-features = false }
+iri-rs = { version = "5.2.0", default-features = false }
 lekton-scan.workspace = true
 
 [dev-dependencies]

@@ -16,7 +16,7 @@ lekton-rdf.workspace = true
 oxrdf = { version = "0.3.6", default-features = false }
 oxttl = { version = "0.2.6", default-features = false }
 proptest = { version = "1.12.0", default-features = false, features = ["std"] }
-serde_json = { version = "1.0.157", default-features = false, features = ["std"] }
+serde_json = { version = "1.0.158", default-features = false, features = ["std"] }
 
 [lints]
 workspace = true
