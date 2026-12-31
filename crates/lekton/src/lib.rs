@@ -211,9 +211,20 @@
 //! The crates are released together under one version and follow Semantic Versioning. `lekton-scan` shares the version and has
 //! no API promise of its own. A new minimum Rust version comes with a minor release. The canonical text and the hash of a
 //! dataset stay the same between releases, unless one of them corrects a departure from RDFC-1.0 or follows a corrected
-//! RDFC-1.0. The values of ids, the text of error messages and `Debug` output can change in any release. So can the default
-//! budgets, the number of steps that a dataset needs, the length from which on a text is read with several threads, the number
-//! of these threads, and the time and memory that an operation takes.
+//! RDFC-1.0.
+//!
+//! A release that corrects a departure from another standard can refuse a text or a term that an earlier one accepted, accept
+//! one that it refused, or write a term in another way. The changelog then names it. The crates that check IRIs and language
+//! tags have releases of their own, and an update of one of them can change which ones are valid too.
+//!
+//! A minor release can add kinds of errors, and an error can then get a new kind that is more exact. The constants of
+//! [`rdf::vocab`] can stand in a `match` in every release. For any other constant, such as
+//! [`Pattern::ANY`](rdf::Pattern::ANY), that is not promised.
+//!
+//! The order in which a dataset is iterated, the values of ids, the text of error messages, the bytes that the span of an
+//! error covers and `Debug` output can change in any release. So can the size of a type, whether it is `UnwindSafe`, the
+//! default budgets, the number of steps that a dataset needs, the length from which on a text is read with several threads,
+//! the number of these threads, and the time and memory that an operation takes.
 #![cfg_attr(all(doctest, feature = "canon", feature = "nquads"), doc = include_str!("../README.md"))]
 #![cfg_attr(docsrs, feature(doc_cfg))]
 #![no_std]

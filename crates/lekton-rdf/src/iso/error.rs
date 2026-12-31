@@ -166,6 +166,9 @@ impl Error for IsoError {}
 
 /// Why two datasets could not be compared.
 ///
+/// The enum is non-exhaustive, because a later release can tell more cases apart. An error that has one of these kinds today can
+/// then get a new one.
+///
 /// ```
 /// use lekton_rdf::iso::IsoErrorKind;
 ///

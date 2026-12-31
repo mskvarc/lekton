@@ -54,6 +54,10 @@ The full API is on [docs.rs](https://docs.rs/lekton-nquads). The [README of `lek
 
 `lekton-nquads` follows [Semantic Versioning](https://semver.org) and has the same version as the other crates of `lekton`. It needs Rust 1.89.0 or later, and I only raise that in a minor release.
 
+A release that fixes a departure from a standard can change which texts `lekton-nquads` accepts. The changelog says so when that happens. IRIs are checked by [`iri-rs`](https://crates.io/crates/iri-rs) and language tags by [`endonym`](https://crates.io/crates/endonym), so an update of one of them can also change which ones are valid.
+
+A minor release can add kinds of errors, and an error that you get today can then have one of the new kinds. Any release can change the wording of an error message and the bytes that it points to.
+
 ## Licence
 
 Licensed under either of the [Apache License, Version 2.0](https://github.com/mskvarc/lekton/blob/main/LICENSE-APACHE.md) or the [MIT licence](https://github.com/mskvarc/lekton/blob/main/LICENSE-MIT.md), at your option.

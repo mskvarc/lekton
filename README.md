@@ -465,7 +465,11 @@ To build without SIMD, set `RUSTFLAGS="--cfg lekton_scalar"`.
 
 You can store a canonical form or its hash, because later releases give you the same one. The exceptions are a bug in `lekton` and a correction of RDFC-1.0 by the W3C, and the changelog says so when that happens. A later release can need more steps for the same dataset. If the budget runs out then, raise it.
 
-Any release can change the order of statements, the values of ids, the wording of an error message, the `Debug` output, the default budgets, and how long something takes.
+A release that fixes a departure from a standard can change what `lekton` accepts, or how it writes a term. The changelog says so when that happens. IRIs are checked by [`iri-rs`](https://crates.io/crates/iri-rs) and language tags by [`endonym`](https://crates.io/crates/endonym), so an update of one of them can also change which ones are valid.
+
+A minor release can add kinds of errors, and an error that you get today can then have one of the new kinds. In a `match`, only the constants in `vocab` are sure to keep working as patterns. Others, such as `Pattern::ANY`, can stop.
+
+Any release can change the order of statements and the values of ids. The wording of an error message, the bytes that it points to and the `Debug` output can change too, and so can the default budgets and how long something takes.
 
 ## Correctness
 

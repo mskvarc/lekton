@@ -56,6 +56,12 @@ The full API is on [docs.rs](https://docs.rs/lekton-rdf). The [README of `lekton
 
 `lekton-rdf` follows [Semantic Versioning](https://semver.org) and has the same version as the other crates of `lekton`. It needs Rust 1.89.0 or later, and I only raise that in a minor release.
 
+A release that fixes a departure from a standard can change which terms `lekton-rdf` accepts, or how it writes them. The changelog says so when that happens. IRIs are checked by [`iri-rs`](https://crates.io/crates/iri-rs) and language tags by [`endonym`](https://crates.io/crates/endonym), so an update of one of them can also change which ones are valid.
+
+A minor release can add kinds of errors, and an error that you get today can then have one of the new kinds. In a `match`, only the constants in `vocab` are sure to keep working as patterns. Others, such as `Pattern::ANY`, can stop.
+
+Any release can change the order of statements, the values of ids, the wording of an error message, the `Debug` output and the default budget.
+
 ## Licence
 
 Licensed under either of the [Apache License, Version 2.0](https://github.com/mskvarc/lekton/blob/main/LICENSE-APACHE.md) or the [MIT licence](https://github.com/mskvarc/lekton/blob/main/LICENSE-MIT.md), at your option.

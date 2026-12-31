@@ -2,6 +2,9 @@
 
 /// Why the text could not be read.
 ///
+/// The enum is non-exhaustive, because a later release can tell more cases apart. An error that has one of these kinds today can
+/// then get a new one.
+///
 /// ```
 /// use lekton_nquads::ParseErrorKind;
 ///

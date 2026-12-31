@@ -52,6 +52,8 @@ Somebody can make a small dataset that takes years to canonicalise, so `canonica
 
 You can store a canonical form or its hash, because later releases give you the same one. The exceptions are a bug in `lekton-canon` and a correction of RDFC-1.0 by the W3C, and the changelog says so when that happens.
 
+A minor release can add kinds of errors, and an error that you get today can then have one of the new kinds. Any release can change the default budget and the number of steps that a dataset needs.
+
 ## Licence
 
 Licensed under either of the [Apache License, Version 2.0](https://github.com/mskvarc/lekton/blob/main/LICENSE-APACHE.md) or the [MIT licence](https://github.com/mskvarc/lekton/blob/main/LICENSE-MIT.md), at your option.

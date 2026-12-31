@@ -261,6 +261,9 @@ impl From<PositionError> for TermError {
 
 /// Why a term or a statement could not be added.
 ///
+/// The enum is non-exhaustive, because a later release can tell more cases apart. An error that has one of these kinds today can
+/// then get a new one.
+///
 /// ```
 /// use lekton_rdf::{Document, TermErrorKind, vocab};
 ///
