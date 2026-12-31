@@ -1,50 +1,58 @@
-<h1 align="center">lekton-nquads</h1>
+# `lekton-nquads`
 
-<p align="center">
-  <strong>RDF 1.1 N-Quads and N-Triples for Rust.</strong><br>
-  Parse a whole text or one statement at a time, and write it back in canonical spelling. Errors give the line, the column and the byte range, large texts are read with several threads, and the <code>no_std</code> SIMD parser never panics.
+`lekton-nquads` reads N-Quads and N-Triples. Each line of these formats has one statement of RDF 1.1, and `<http://example.org/lamp> <https://schema.org/name> "Desk lamp" .` is an example. An error has the line, the column and the range of bytes.
+
+It is the parser of [`lekton`](https://crates.io/crates/lekton), for libraries that don't need the canonical form. Applications should use `lekton`.
+
+<p>
+  <a href="https://crates.io/crates/lekton-nquads"><img alt="latest version on crates.io" src="https://img.shields.io/crates/v/lekton-nquads?style=plastic&amp;labelColor=14284c&amp;label=crates.io&amp;color=005fb9"></a>
+  <a href="https://docs.rs/lekton-nquads"><img alt="documentation on docs.rs" src="https://img.shields.io/static/v1?style=plastic&amp;labelColor=14284c&amp;label=docs&amp;message=docs.rs&amp;color=005fb9"></a>
+  <a href="#licence"><img alt="licence" src="https://img.shields.io/crates/l/lekton-nquads?style=plastic&amp;labelColor=14284c&amp;label=licence&amp;color=1f7a37"></a>
+  <a href="#stability"><img alt="oldest supported rust version" src="https://img.shields.io/crates/msrv/lekton-nquads?style=plastic&amp;labelColor=14284c&amp;label=rust&amp;color=b45309"></a>
+  <a href="#features"><img alt="supports no_std + alloc" src="https://img.shields.io/static/v1?style=plastic&amp;labelColor=14284c&amp;label=supports&amp;message=no_std+%2B+alloc&amp;color=b45309"></a>
+  <br>
+  <a href="https://github.com/mskvarc/lekton/actions/workflows/tests.yaml?query=branch%3Amain"><img alt="tests" src="https://img.shields.io/github/actions/workflow/status/mskvarc/lekton/tests.yaml?style=plastic&amp;labelColor=14284c&amp;branch=main&amp;event=push&amp;label=tests"></a>
+  <a href="https://github.com/mskvarc/lekton/actions/workflows/miri.yaml?query=branch%3Amain"><img alt="miri" src="https://img.shields.io/github/actions/workflow/status/mskvarc/lekton/miri.yaml?style=plastic&amp;labelColor=14284c&amp;branch=main&amp;event=push&amp;label=miri"></a>
+  <a href="https://www.w3.org/TR/n-quads/"><img alt="implements n-quads 1.1" src="https://img.shields.io/static/v1?style=plastic&amp;labelColor=14284c&amp;label=n-quads&amp;message=1.1&amp;color=6f42c1"></a>
+  <a href="https://www.w3.org/TR/n-triples/"><img alt="implements n-triples 1.1" src="https://img.shields.io/static/v1?style=plastic&amp;labelColor=14284c&amp;label=n-triples&amp;message=1.1&amp;color=6f42c1"></a>
 </p>
 
-<p align="center">
-  <a href="#overview">Overview</a> ·
-  <a href="#usage">Usage</a> ·
-  <a href="#licence">Licence</a>
-</p>
+## Getting started
 
-<p align="center">
-  <a href="https://crates.io/crates/lekton-nquads"><img alt="crates.io" src="https://img.shields.io/crates/v/lekton-nquads"></a>
-  <a href="https://docs.rs/lekton-nquads"><img alt="docs.rs" src="https://img.shields.io/docsrs/lekton-nquads"></a>
-  <a href="#licence"><img alt="licence: MIT OR Apache-2.0" src="https://img.shields.io/badge/licence-MIT%20OR%20Apache--2.0-blue"></a>
-  <img alt="msrv: 1.89" src="https://img.shields.io/badge/msrv-1.89-orange">
-</p>
-
-<p align="center">
-  <a href="https://github.com/mskvarc/lekton/actions/workflows/tests.yaml"><img alt="tests" src="https://github.com/mskvarc/lekton/actions/workflows/tests.yaml/badge.svg"></a>
-  <a href="https://github.com/mskvarc/lekton/actions/workflows/clippy.yaml"><img alt="clippy" src="https://github.com/mskvarc/lekton/actions/workflows/clippy.yaml/badge.svg"></a>
-  <a href="https://github.com/mskvarc/lekton/actions/workflows/miri.yaml"><img alt="miri" src="https://github.com/mskvarc/lekton/actions/workflows/miri.yaml/badge.svg"></a>
-  <a href="https://github.com/mskvarc/lekton/actions/workflows/deny.yaml"><img alt="deny" src="https://github.com/mskvarc/lekton/actions/workflows/deny.yaml/badge.svg"></a>
-</p>
-
----
-
-## Overview
-
-Reads and writes the syntaxes of the W3C Recommendations RDF 1.1 N-Quads and RDF 1.1 N-Triples. Every N-Triples text is an N-Quads text too, and an option refuses graph names. Each line is written as canonical N-Quads spells it.
-
-## Usage
-
-```sh
+```bash
 cargo add lekton-nquads
 ```
 
+`parse` returns a `Document` of [`lekton-rdf`](https://crates.io/crates/lekton-rdf). A document prints as N-Quads again.
+
 ```rust
+const PRODUCTS: &str = r#"
+<http://example.org/lamp> <https://schema.org/name> "Desk lamp" .
+<http://example.org/lamp> <https://schema.org/offers> _:offer .
+_:offer <https://schema.org/price> "19.90" .
+"#;
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let document = lekton_nquads::parse("<http://example.com/alice> <http://xmlns.com/foaf/0.1/name> \"Alice\" .")?;
-    println!("{} statements", document.len());
-    print!("{document}");
+    let products = lekton_nquads::parse(PRODUCTS)?;
+    assert_eq!(products.len(), 3);
+    print!("{products}");
+
+    // An IRI needs a scheme, such as `https:`.
+    let error = lekton_nquads::parse("_:lamp <name> \"Lamp\" .").unwrap_err();
+    assert_eq!((error.line(), error.column()), (1, 8));
     Ok(())
 }
 ```
+
+The full API is on [docs.rs](https://docs.rs/lekton-nquads). The [README of `lekton`](https://github.com/mskvarc/lekton#readme) shows how to read large files, and says where the parser is stricter than the grammar.
+
+## Features
+
+`lekton-nquads` has one feature, `std`, which is on by default. It gives the hash tables random seeds, and reads texts of 16&nbsp;MiB or more with several threads. Without it, `lekton-nquads` only needs an allocator, and somebody who chooses the terms can slow down lookups.
+
+## Stability
+
+`lekton-nquads` follows [Semantic Versioning](https://semver.org) and has the same version as the other crates of `lekton`. It needs Rust 1.89.0 or later, and I only raise that in a minor release.
 
 ## Licence
 

@@ -1,52 +1,56 @@
-<h1 align="center">lekton-canon</h1>
+# `lekton-canon`
 
-<p align="center">
-  <strong>RDF Dataset Canonicalization for Rust.</strong><br>
-  Label blank nodes with RDFC-1.0, write canonical N-Quads and hash them with SHA-256, SHA-384 or SHA-512, to sign, compare and deduplicate linked data. A budget stops dataset poisoning, and it is <code>no_std</code>.
+`lekton-canon` writes the canonical form of an RDF dataset by RDFC-1.0, and hashes it with SHA-256, SHA-384 or SHA-512. The blank nodes get labels such as `_:c14n0`, which depend only on the data. Datasets that say the same then have the same text and the same hash.
+
+It is a part of [`lekton`](https://crates.io/crates/lekton), for libraries that hash or sign RDF and don't read text. Applications should use `lekton`.
+
+<p>
+  <a href="https://crates.io/crates/lekton-canon"><img alt="latest version on crates.io" src="https://img.shields.io/crates/v/lekton-canon?style=plastic&amp;labelColor=14284c&amp;label=crates.io&amp;color=005fb9"></a>
+  <a href="https://docs.rs/lekton-canon"><img alt="documentation on docs.rs" src="https://img.shields.io/static/v1?style=plastic&amp;labelColor=14284c&amp;label=docs&amp;message=docs.rs&amp;color=005fb9"></a>
+  <a href="#licence"><img alt="licence" src="https://img.shields.io/crates/l/lekton-canon?style=plastic&amp;labelColor=14284c&amp;label=licence&amp;color=1f7a37"></a>
+  <a href="#stability"><img alt="oldest supported rust version" src="https://img.shields.io/crates/msrv/lekton-canon?style=plastic&amp;labelColor=14284c&amp;label=rust&amp;color=b45309"></a>
+  <a href="#features"><img alt="supports no_std + alloc" src="https://img.shields.io/static/v1?style=plastic&amp;labelColor=14284c&amp;label=supports&amp;message=no_std+%2B+alloc&amp;color=b45309"></a>
+  <br>
+  <a href="https://github.com/mskvarc/lekton/actions/workflows/tests.yaml?query=branch%3Amain"><img alt="tests" src="https://img.shields.io/github/actions/workflow/status/mskvarc/lekton/tests.yaml?style=plastic&amp;labelColor=14284c&amp;branch=main&amp;event=push&amp;label=tests"></a>
+  <a href="https://www.w3.org/TR/rdf-canon/"><img alt="implements rdfc 1.0" src="https://img.shields.io/static/v1?style=plastic&amp;labelColor=14284c&amp;label=rdfc&amp;message=1.0&amp;color=6f42c1"></a>
 </p>
 
-<p align="center">
-  <a href="#overview">Overview</a> ·
-  <a href="#usage">Usage</a> ·
-  <a href="#licence">Licence</a>
-</p>
+## Getting started
 
-<p align="center">
-  <a href="https://crates.io/crates/lekton-canon"><img alt="crates.io" src="https://img.shields.io/crates/v/lekton-canon"></a>
-  <a href="https://docs.rs/lekton-canon"><img alt="docs.rs" src="https://img.shields.io/docsrs/lekton-canon"></a>
-  <a href="#licence"><img alt="licence: MIT OR Apache-2.0" src="https://img.shields.io/badge/licence-MIT%20OR%20Apache--2.0-blue"></a>
-  <img alt="msrv: 1.89" src="https://img.shields.io/badge/msrv-1.89-orange">
-</p>
-
-<p align="center">
-  <a href="https://github.com/mskvarc/lekton/actions/workflows/tests.yaml"><img alt="tests" src="https://github.com/mskvarc/lekton/actions/workflows/tests.yaml/badge.svg"></a>
-  <a href="https://github.com/mskvarc/lekton/actions/workflows/clippy.yaml"><img alt="clippy" src="https://github.com/mskvarc/lekton/actions/workflows/clippy.yaml/badge.svg"></a>
-  <a href="https://github.com/mskvarc/lekton/actions/workflows/miri.yaml"><img alt="miri" src="https://github.com/mskvarc/lekton/actions/workflows/miri.yaml/badge.svg"></a>
-  <a href="https://github.com/mskvarc/lekton/actions/workflows/deny.yaml"><img alt="deny" src="https://github.com/mskvarc/lekton/actions/workflows/deny.yaml/badge.svg"></a>
-</p>
-
----
-
-## Overview
-
-Implements the W3C Recommendation RDF Dataset Canonicalization (RDFC-1.0), which labels the blank nodes of a dataset by its content alone, so that the text of two datasets can be compared, hashed or signed. It supports SHA-256, SHA-384 and SHA-512. It does not recurse, so the depth of the input cannot overflow the stack, and a budget ends the work on datasets that are made to take long. Lists with more than about a thousand blank nodes can need a higher budget than the default, as the crate docs explain.
-
-Datasets with the same canonical text are isomorphic, and `lekton-canon` gives isomorphic datasets the same text if the budget suffices for both. RDFC-1.0 allows more than one text for a few datasets with named graphs, so another implementation can give another one there. The crate docs say more.
-
-## Usage
-
-```sh
+```bash
 cargo add lekton-canon lekton-nquads
 ```
 
+`canonicalize` takes a `Document` of [`lekton-rdf`](https://crates.io/crates/lekton-rdf). The parser is only here for the example.
+
 ```rust
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let document = lekton_nquads::parse("_:someone <http://xmlns.com/foaf/0.1/name> \"Alice\" .")?;
-    let canonical = lekton_canon::canonicalize(&document)?;
-    println!("{}", canonical.hash());
+    // Two programs export the same offer with different labels.
+    let first = "_:offer <https://schema.org/price> \"19.90\" .";
+    let second = "_:b0 <https://schema.org/price> \"19.90\" .";
+
+    let first = lekton_canon::canonicalize(&lekton_nquads::parse(first)?)?;
+    let second = lekton_canon::canonicalize(&lekton_nquads::parse(second)?)?;
+    assert_eq!(first.hash(), second.hash());
+    assert_eq!(
+        first.as_str(),
+        "_:c14n0 <https://schema.org/price> \"19.90\" .\n"
+    );
     Ok(())
 }
 ```
+
+Somebody can make a small dataset that takes years to canonicalise, so `canonicalize` returns an error when a budget runs out. Long lists in your own data can need a higher budget. The [documentation](https://docs.rs/lekton-canon) says which data does, and how to set it.
+
+## Features
+
+`lekton-canon` has one feature, `std`, which is on by default. It gives the hash tables of `lekton-rdf` random seeds. Without it, `lekton-canon` only needs an allocator.
+
+## Stability
+
+`lekton-canon` follows [Semantic Versioning](https://semver.org) and has the same version as the other crates of `lekton`. It needs Rust 1.89.0 or later, and I only raise that in a minor release.
+
+You can store a canonical form or its hash, because later releases give you the same one. The exceptions are a bug in `lekton-canon` and a correction of RDFC-1.0 by the W3C, and the changelog says so when that happens.
 
 ## Licence
 

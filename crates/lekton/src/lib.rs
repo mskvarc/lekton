@@ -39,8 +39,8 @@
 //! - to write: `print!("{document}")`, or [`Quad::display`](rdf::Quad::display) for one statement
 //! - to join two documents: [`Document::merge`](rdf::Document::merge)
 //!
-//! Most of these tasks are part of one of the
-//! [example programs](https://github.com/mskvarc/lekton/tree/main/crates/lekton/examples).
+//! The [example programs](https://github.com/mskvarc/lekton/tree/main/crates/lekton/examples) answer questions that need
+//! several of them, and point out a mistake that is easy to make.
 //!
 //! # Imports
 //!

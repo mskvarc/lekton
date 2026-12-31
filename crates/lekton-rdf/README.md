@@ -1,54 +1,60 @@
-<h1 align="center">lekton-rdf</h1>
+# `lekton-rdf`
 
-<p align="center">
-  <strong>The RDF 1.1 core of lekton.</strong><br>
-  Build, query, merge, compare and write RDF datasets. Statements are valid by construction, terms are interned behind small copyable ids, and IRIs in the source are checked at compile time. It is <code>no_std</code> and never panics.
+`lekton-rdf` holds RDF 1.1 datasets in memory. You can build, search, join, compare and write them. The output is N-Quads, or N-Triples if there are no named graphs, with lines such as `<http://example.org/lamp> <https://schema.org/name> "Desk lamp" .`
+
+It is the part of [`lekton`](https://crates.io/crates/lekton) for libraries that take or return RDF and don't read text. Applications should use `lekton`, which also has the parser and the canonical form.
+
+<p>
+  <a href="https://crates.io/crates/lekton-rdf"><img alt="latest version on crates.io" src="https://img.shields.io/crates/v/lekton-rdf?style=plastic&amp;labelColor=14284c&amp;label=crates.io&amp;color=005fb9"></a>
+  <a href="https://docs.rs/lekton-rdf"><img alt="documentation on docs.rs" src="https://img.shields.io/static/v1?style=plastic&amp;labelColor=14284c&amp;label=docs&amp;message=docs.rs&amp;color=005fb9"></a>
+  <a href="#licence"><img alt="licence" src="https://img.shields.io/crates/l/lekton-rdf?style=plastic&amp;labelColor=14284c&amp;label=licence&amp;color=1f7a37"></a>
+  <a href="#stability"><img alt="oldest supported rust version" src="https://img.shields.io/crates/msrv/lekton-rdf?style=plastic&amp;labelColor=14284c&amp;label=rust&amp;color=b45309"></a>
+  <a href="#features"><img alt="supports no_std + alloc" src="https://img.shields.io/static/v1?style=plastic&amp;labelColor=14284c&amp;label=supports&amp;message=no_std+%2B+alloc&amp;color=b45309"></a>
+  <br>
+  <a href="https://github.com/mskvarc/lekton/actions/workflows/tests.yaml?query=branch%3Amain"><img alt="tests" src="https://img.shields.io/github/actions/workflow/status/mskvarc/lekton/tests.yaml?style=plastic&amp;labelColor=14284c&amp;branch=main&amp;event=push&amp;label=tests"></a>
+  <a href="https://github.com/mskvarc/lekton/actions/workflows/miri.yaml?query=branch%3Amain"><img alt="miri" src="https://img.shields.io/github/actions/workflow/status/mskvarc/lekton/miri.yaml?style=plastic&amp;labelColor=14284c&amp;branch=main&amp;event=push&amp;label=miri"></a>
+  <a href="https://www.w3.org/TR/rdf11-concepts/"><img alt="implements rdf 1.1" src="https://img.shields.io/static/v1?style=plastic&amp;labelColor=14284c&amp;label=rdf&amp;message=1.1&amp;color=6f42c1"></a>
 </p>
 
-<p align="center">
-  <a href="#overview">Overview</a> ·
-  <a href="#usage">Usage</a> ·
-  <a href="#licence">Licence</a>
-</p>
+## Getting started
 
-<p align="center">
-  <a href="https://crates.io/crates/lekton-rdf"><img alt="crates.io" src="https://img.shields.io/crates/v/lekton-rdf"></a>
-  <a href="https://docs.rs/lekton-rdf"><img alt="docs.rs" src="https://img.shields.io/docsrs/lekton-rdf"></a>
-  <a href="#licence"><img alt="licence: MIT OR Apache-2.0" src="https://img.shields.io/badge/licence-MIT%20OR%20Apache--2.0-blue"></a>
-  <img alt="msrv: 1.89" src="https://img.shields.io/badge/msrv-1.89-orange">
-</p>
-
-<p align="center">
-  <a href="https://github.com/mskvarc/lekton/actions/workflows/tests.yaml"><img alt="tests" src="https://github.com/mskvarc/lekton/actions/workflows/tests.yaml/badge.svg"></a>
-  <a href="https://github.com/mskvarc/lekton/actions/workflows/clippy.yaml"><img alt="clippy" src="https://github.com/mskvarc/lekton/actions/workflows/clippy.yaml/badge.svg"></a>
-  <a href="https://github.com/mskvarc/lekton/actions/workflows/miri.yaml"><img alt="miri" src="https://github.com/mskvarc/lekton/actions/workflows/miri.yaml/badge.svg"></a>
-  <a href="https://github.com/mskvarc/lekton/actions/workflows/deny.yaml"><img alt="deny" src="https://github.com/mskvarc/lekton/actions/workflows/deny.yaml/badge.svg"></a>
-</p>
-
----
-
-## Overview
-
-RDF 1.1 terms, datasets, isomorphism and the N-Quads writer, following RDF 1.1 Concepts. It is `no_std` and panic-free. A library that takes or returns RDF depends on this crate.
-
-## Usage
-
-```sh
+```bash
 cargo add lekton-rdf
 ```
 
+Add the terms first, and then the statements that use them. A `Pattern` picks some of the statements.
+
 ```rust
-use lekton_rdf::{Document, vocab};
+use lekton_rdf::{Document, Pattern, vocab};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let mut document = Document::new();
-    let alice = document.iri("http://example.com/alice")?;
-    let name = document.string("Alice")?;
-    document.add(alice, vocab::rdfs::LABEL, name)?;
-    print!("{document}");
+    let mut shop = Document::new();
+    let product = shop.iri("https://schema.org/Product")?;
+    for (id, name) in [("lamp", "Desk lamp"), ("chair", "Office chair")] {
+        let id = shop.iri(&format!("http://example.org/{id}"))?;
+        let name = shop.string(name)?;
+        shop.add(id, vocab::rdf::TYPE, product)?;
+        shop.add(id, vocab::rdfs::LABEL, name)?;
+    }
+
+    let is_product = Pattern::ANY.predicate(vocab::rdf::TYPE).object(product);
+    for id in shop.subjects(is_product) {
+        println!("{}", id.display(&shop));
+    }
+    assert_eq!(shop.subjects(is_product).count(), 2);
     Ok(())
 }
 ```
+
+The full API is on [docs.rs](https://docs.rs/lekton-rdf). The [README of `lekton`](https://github.com/mskvarc/lekton#readme) has examples for each task, and says which rules of RDF it follows.
+
+## Features
+
+`lekton-rdf` has one feature, `std`, which is on by default. It gives the hash tables random seeds. Without it, `lekton-rdf` only needs an allocator, and somebody who chooses the terms can slow down lookups.
+
+## Stability
+
+`lekton-rdf` follows [Semantic Versioning](https://semver.org) and has the same version as the other crates of `lekton`. It needs Rust 1.89.0 or later, and I only raise that in a minor release.
 
 ## Licence
 

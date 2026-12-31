@@ -16,6 +16,8 @@ include = ["/src", "/examples", "/README.md", "/LICENSE-APACHE.md", "/LICENSE-MI
 [package.metadata.docs.rs]
 all-features = true
 rustdoc-args = ["--cfg", "docsrs"]
+# Shows the lines of `examples/` that use an item below its documentation.
+cargo-args = ["-Zunstable-options", "-Zrustdoc-scrape-examples"]
 
 [features]
 default = ["canon", "nquads", "std"]
@@ -45,43 +47,33 @@ serde_json = { version = "1.0.157", default-features = false, features = ["std"]
 sha2 = { version = "0.11.3", default-features = false }
 
 [[example]]
-name = "canonical_entity"
-required-features = ["canon"]
+name = "cheapest_offer"
+required-features = ["nquads"]
+# In a crate with dev-dependencies, one example has to ask for this, and then rustdoc shows all of them.
+doc-scrape-examples = true
 
 [[example]]
-name = "canonical_hash"
+name = "filter_large_file"
+required-features = ["nquads"]
+
+[[example]]
+name = "has_it_changed"
 required-features = ["canon", "nquads"]
 
 [[example]]
-name = "compare_documents"
+name = "load_files"
 required-features = ["nquads"]
 
 [[example]]
-name = "count_quads_per_graph"
+name = "name_in_a_language"
 required-features = ["nquads"]
 
 [[example]]
-name = "read_two_files"
-required-features = ["nquads"]
+name = "test_an_export"
+required-features = ["canon", "nquads"]
 
 [[example]]
-name = "remove_and_compact"
-required-features = ["nquads"]
-
-[[example]]
-name = "shared_dictionary"
-required-features = ["nquads"]
-
-[[example]]
-name = "syntax_error"
-required-features = ["nquads"]
-
-[[example]]
-name = "values_of_a_property"
-required-features = ["nquads"]
-
-[[example]]
-name = "walk_terms"
+name = "update_a_source"
 required-features = ["nquads"]
 
 [lints]
