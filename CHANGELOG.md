@@ -1,5 +1,40 @@
 # Changelog
 
+## [1.0.0](https://github.com/mskvarc/lekton/compare/v0.1.0...v1.0.0) - 2026-12-31
+
+### Highlights
+
+`lekton` is now stable, and its API follows Semantic Versioning from here on. Nothing in the API has changed since 0.1.0, so your code needs no changes.
+
+The [Stability section](https://github.com/mskvarc/lekton#stability) of the README now says what later releases can still change. The example programs are new too, and there are seven of them.
+
+On x86-64, `lekton` now scans text with SSE2 on every CPU. 0.1.0 used AVX2 where the CPU had it.
+
+### Upgrade notes
+
+- If you depend on `lekton-scan` directly, remove its `std` feature, which is gone. That crate is a part of `lekton` and has no API promise of its own.
+
+### Changes
+
+#### 🔧 Refactor
+
+- **scan:** keep sse2 as the only vector back end on x86-64
+
+#### 📚 Documentation
+
+- say what later releases can change
+- rewrite readmes and examples
+- **scan:** mark lekton-scan as internal
+
+#### 👷 CI
+
+- limit how long a release can run
+
+#### 🧹 Chores
+
+- update endonym to 0.3.0
+- update dependencies
+
 ## [0.1.0](https://github.com/mskvarc/lekton/releases/tag/v0.1.0) - 2026-12-28
 
 ### Changes
