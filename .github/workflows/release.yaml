@@ -19,6 +19,7 @@ jobs:
   verify:
     name: verify the release
     runs-on: ubuntu-26.04
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -113,6 +114,7 @@ jobs:
     name: publish to crates.io
     needs: verify
     runs-on: ubuntu-26.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Install pinned toolchain
@@ -142,6 +144,7 @@ jobs:
     name: create the GitHub release
     needs: publish
     runs-on: ubuntu-26.04
+    timeout-minutes: 10
     permissions:
       contents: write
     steps:
