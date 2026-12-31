@@ -5,7 +5,7 @@ default-members = ["crates/lekton", "crates/lekton-canon", "crates/lekton-nquads
 resolver = "3"
 
 [workspace.package]
-version = "0.1.0"
+version = "1.0.0"
 authors = ["Matej Škvarč <matej@skvarc.com>"]
 edition = "2024"
 rust-version = "1.89.0"
@@ -14,10 +14,10 @@ repository = "https://github.com/mskvarc/lekton"
 
 # The crates are released together, so each requires the exact version of the others.
 [workspace.dependencies]
-lekton-canon = { path = "crates/lekton-canon", version = "=0.1.0", default-features = false }
-lekton-nquads = { path = "crates/lekton-nquads", version = "=0.1.0", default-features = false }
-lekton-rdf = { path = "crates/lekton-rdf", version = "=0.1.0", default-features = false }
-lekton-scan = { path = "crates/lekton-scan", version = "=0.1.0", default-features = false }
+lekton-canon = { path = "crates/lekton-canon", version = "=1.0.0", default-features = false }
+lekton-nquads = { path = "crates/lekton-nquads", version = "=1.0.0", default-features = false }
+lekton-rdf = { path = "crates/lekton-rdf", version = "=1.0.0", default-features = false }
+lekton-scan = { path = "crates/lekton-scan", version = "=1.0.0", default-features = false }
 
 [workspace.lints.rust]
 missing_docs = "deny"

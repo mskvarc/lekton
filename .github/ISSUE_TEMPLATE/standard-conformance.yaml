@@ -36,7 +36,7 @@ body:
     attributes:
       label: Dependency line
       description: The `lekton` lines from your `Cargo.toml`.
-      placeholder: 'lekton = "0.1.0"'
+      placeholder: 'lekton = "1.0.0"'
       render: toml
     validations:
       required: true

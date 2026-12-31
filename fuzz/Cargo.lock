@@ -202,7 +202,7 @@ dependencies = [
 
 [[package]]
 name = "lekton-canon"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "lekton-rdf",
  "sha2",
@@ -222,7 +222,7 @@ dependencies = [
 
 [[package]]
 name = "lekton-nquads"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "lekton-rdf",
  "lekton-scan",
@@ -230,7 +230,7 @@ dependencies = [
 
 [[package]]
 name = "lekton-oracles"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "flate2",
  "lekton-nquads",
@@ -243,7 +243,7 @@ dependencies = [
 
 [[package]]
 name = "lekton-rdf"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "endonym",
  "foldhash",
@@ -254,7 +254,7 @@ dependencies = [
 
 [[package]]
 name = "lekton-scan"
-version = "0.1.0"
+version = "1.0.0"
 
 [[package]]
 name = "libc"

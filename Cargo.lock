@@ -975,7 +975,7 @@ dependencies = [
 
 [[package]]
 name = "lekton"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "jsonld",
@@ -995,7 +995,7 @@ dependencies = [
 
 [[package]]
 name = "lekton-canon"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "criterion",
@@ -1007,7 +1007,7 @@ dependencies = [
 
 [[package]]
 name = "lekton-nquads"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "allocation-counter",
  "anyhow",
@@ -1019,7 +1019,7 @@ dependencies = [
 
 [[package]]
 name = "lekton-oracles"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "flate2",
  "lekton-nquads",
@@ -1032,7 +1032,7 @@ dependencies = [
 
 [[package]]
 name = "lekton-rdf"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "allocation-counter",
  "anyhow",
@@ -1048,7 +1048,7 @@ dependencies = [
 
 [[package]]
 name = "lekton-scan"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "mmap-rs",
@@ -1057,7 +1057,7 @@ dependencies = [
 
 [[package]]
 name = "lekton-vocab-generator"
-version = "0.1.0"
+version = "1.0.0"
 
 [[package]]
 name = "lexical"
