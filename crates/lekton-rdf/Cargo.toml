@@ -22,7 +22,7 @@ default = ["std"]
 std = []
 
 [dependencies]
-endonym = "0.2.0"
+endonym = "0.3.0"
 foldhash = { version = "0.2.0", default-features = false }
 hashbrown = { version = "0.17.2", default-features = false }
 iri-rs = { version = "5.2.0", default-features = false }

@@ -481,7 +481,17 @@ version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5ec109ad87df52c0a74bfd05b6f9e27418113768af8c39e58265d061d58237bc"
 dependencies = [
- "endonym-grammar",
+ "endonym-grammar 0.2.0",
+ "smol_str",
+]
+
+[[package]]
+name = "endonym"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2cd875eadd1f6d29545bb685d63ca2102a07a1b13dae6a795ba307ec624a5d78"
+dependencies = [
+ "endonym-grammar 0.3.0",
  "smol_str",
 ]
 
@@ -490,6 +500,15 @@ name = "endonym-grammar"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8286966fdd2a2fe2b982950d5df484e2623548b8e511732f234c897bf4e77ddb"
+dependencies = [
+ "winnow",
+]
+
+[[package]]
+name = "endonym-grammar"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "552395e6d3691a0b895b5774da17405db529894c8939e8bad06415caa4ba8a5d"
 dependencies = [
  "winnow",
 ]
@@ -853,7 +872,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1f8ef7adc49adce5236ca7aa202ed4506a627e3b3fcb6e11e2a4a03708007230"
 dependencies = [
  "contextual",
- "endonym",
+ "endonym 0.2.0",
  "jsonld-context-processing",
  "jsonld-core",
  "jsonld-syntax",
@@ -885,7 +904,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bf32e192a47c72efbfcb9932f72cecd462caa795b5e222c91a5683e814d75155"
 dependencies = [
  "contextual",
- "endonym",
+ "endonym 0.2.0",
  "hashbrown",
  "indexmap",
  "iri-rs 4.1.1",
@@ -1018,7 +1037,7 @@ dependencies = [
  "allocation-counter",
  "anyhow",
  "criterion",
- "endonym",
+ "endonym 0.3.0",
  "foldhash",
  "hashbrown",
  "iri-rs 5.2.0",
@@ -1559,7 +1578,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bf82ab6469b054b6bca4a3f7a5c60ebcfcd35dfff682872001a9138c7d47882a"
 dependencies = [
  "educe",
- "endonym",
+ "endonym 0.2.0",
  "equivalent",
  "hashbrown",
  "indexmap",
